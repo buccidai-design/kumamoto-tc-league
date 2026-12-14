@@ -245,14 +245,18 @@
 </header>
 
 <div id="visitor-counter" style="background:#1a3a5c; color:#d4af37; text-align:center; padding:0.5rem; font-size:0.95rem; font-weight:600;">
-  閲覧者数：<span id="visit-count">0</span>
+  閲覧者数：<span id="visit-count">読み込み中...</span>
 </div>
 <script>
 (function(){
-  var key = 'tc_league_visits';
-  var count = parseInt(localStorage.getItem(key) || '0') + 1;
-  localStorage.setItem(key, count);
-  document.getElementById('visit-count').textContent = count.toLocaleString();
+  fetch('https://finicounter.eu.org/counter?host=buccidai-design.github.io')
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      document.getElementById('visit-count').textContent = (d.views || 0).toLocaleString();
+    })
+    .catch(function(){
+      document.getElementById('visit-count').textContent = '-';
+    });
 })();
 </script>
 
